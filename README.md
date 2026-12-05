@@ -1,24 +1,40 @@
-# ![Angular 1.5+ ES6 & Component API Example App](project-logo.png)
+# Conduit
 
-> Example Angular 1.5+ (ES6 + Components) codebase that adheres to the [RealWorld](https://github.com/gothinkster/realworld-example-apps) spec and API.
+A React and TypeScript implementation of the [RealWorld](https://github.com/realworld-apps/realworld) frontend, built with Vite.
 
-View the **[demo application](https://angularjs.realworld.io)** or **[learn how to build the application from scratch](https://thinkster.io/angularjs-es6-tutorial)**!
+## Getting started
 
-# Getting started
+Use Node.js 20.19+ or 22.12+ (Node 22 LTS recommended).
 
-1. Clone repo
-2. `npm install`
-3. `gulp`
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
+```
 
-Make sure you have gulp installed globally (`npm install -g gulp`)
+The production build is in `dist/`. Configure your static host to serve `index.html` for application paths so URLs like `/article/example` and `/@reader/favorites` work when opened or refreshed directly. Old hash links such as `/#/article/example` and `/#!/article/example` are redirected to clean URLs.
 
-### Making requests to the backend API
+## Browser tests
 
-For convenience, we have a live API server running at https://conduit.productionready.io/api for the application to make requests against. You can view [the API spec here](https://github.com/GoThinkster/productionready/blob/master/api) which contains all routes & responses for the server.
+Run `npm ci`, `npx playwright install chromium`, and `npm run test:e2e`.
+Playwright starts Vite on port 4000 and uses a fresh mocked API
+for each test. No live Conduit account or backend is required.
 
-The source code for the backend server (available for Node, Rails and Django) can be found in the [main RealWorld repo](https://github.com/gothinkster/realworld).
+## API configuration
 
-If you want to change the API URL to a local server, simply edit `src/js/config/app.constants.js` and change `api` to the local server's URL (i.e. `localhost:3000/api`)
+The default is the legacy `https://conduit.productionready.io/api` URL. To use another [RealWorld-compatible backend](https://github.com/realworld-apps/realworld), set the API base URL in `.env.local` and then start Vite or rebuild:
+
+```dotenv
+VITE_API_URL=http://localhost:3000/api
+```
+
+If it is on a different origin, the backend must allow the frontend origin and the `Authorization` and `Content-Type` headers via CORS. `VITE_API_URL` is public build configuration, not a place for secrets.
+
+## Styling
+
+The original Conduit theme, fonts, and Ionicons are served locally so the app does not rely on the legacy styling CDN. See `public/third-party-notices.txt` for the stylesheet source and asset licenses.
 
 <br />
 
