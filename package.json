@@ -1,25 +1,36 @@
 {
-  "name": "conduit-angularjs",
+  "name": "conduit-react",
   "version": "1.0.0",
-  "description": "Angular frontend for Conduit",
+  "description": "React frontend for Conduit",
   "author": "Thinkster",
   "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
+  },
   "dependencies": {
-    "angular": "^1.5.0-rc.2",
-    "angular-ui-router": "^0.4.2",
-    "babel-preset-es2015": "^6.3.13",
-    "babelify": "^7.2.0",
-    "browser-sync": "^2.11.1",
-    "browserify": "^13.0.0",
-    "browserify-ngannotate": "^2.0.0",
-    "gulp": "^3.9.1",
-    "gulp-angular-templatecache": "^1.8.0",
-    "gulp-notify": "^2.2.0",
-    "gulp-rename": "^1.2.2",
-    "gulp-uglify": "^1.5.3",
-    "gulp-util": "^3.0.7",
-    "marked": "^0.3.5",
-    "merge-stream": "^1.0.0",
-    "vinyl-source-stream": "^1.1.0"
+    "@fontsource/source-sans-pro": "^5.3.0",
+    "@fontsource/source-serif-pro": "^5.3.0",
+    "@fontsource/titillium-web": "^5.3.0",
+    "ionicons": "^2.0.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.9.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

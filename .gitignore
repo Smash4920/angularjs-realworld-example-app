@@ -36,4 +36,10 @@ node_modules
 
 build/*
 dist/*
+# Ignore output left by a pre-migration build.
 src/js/config/app.templates.js
+.env.local
+.env.*.local
+
+/playwright-report/
+/test-results/

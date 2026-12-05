@@ -1,0 +1,13 @@
+.comment-delete,
+.tag-remove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.comment-delete:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
